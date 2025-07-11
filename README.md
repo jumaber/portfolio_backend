@@ -28,12 +28,12 @@ A RESTful API powering the portfolio application, built with Node.js, Express, a
 ## Features
 
 * CRUD operations for pages, projects, and cards
-* Mongoose data models with nested schemas and rich-text support via Editor.js data blocks (
-  [`Page.js`](src/models/Page.js)fileciteturn3file0, [`Project.js`](src/models/Project.js)fileciteturn3file2)
-* RESTful routing with Express routers in \[`routes/`]\(src/routes/pages.js, src/routes/projects.js, src/routes/cards.js)fileciteturn3file3turn3file5turn3file4
+- Mongoose data models with nested schemas and rich-text support via Editor.js data blocks (
+  [`Page.js`](src/models/Page.js):contentReference[oaicite:2]{index=2}, [`Project.js`](src/models/Project.js):contentReference[oaicite:3]{index=3})
+* RESTful routing with Express routers in \[`routes/`]\(src/routes/pages.js, src/routes/projects.js, src/routes/cards.js)
 * CORS configured for frontend origins
 * Environment-based configuration with dotenv
-* Seed script for populating development data (`seed.js`)fileciteturn3file7
+* Seed script for populating development data (`seed.js`)
 
 ---
 
@@ -140,7 +140,7 @@ A standalone script at `seed.js` seeds the `pages` (and optionally `projects`) c
 node seed.js
 ```
 
-Seed data is sourced from `data/pagesData.js` (and `data/projectsData.js` if un-commented).fileciteturn3file7
+Seed data is sourced from `data/pagesData.js` (and `data/projectsData.js` if un-commented).
 
 ---
 
