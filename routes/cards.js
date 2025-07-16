@@ -1,8 +1,17 @@
 // routes/cards.js
 import express from "express";
 import Card from "../models/Card.js";
+import { isAuthenticated } from "../middleware/jwt.middleware.js";
 
 const router = express.Router();
+
+// Conditional auth middleware - only apply if LOCAL_AUTH is enabled
+const conditionalAuth = (req, res, next) => {
+  if (process.env.LOCAL_AUTH === 'true') {
+    return isAuthenticated(req, res, next);
+  }
+  next();
+};
 
 // GET all cards
 router.get("/", async (req, res) => {
@@ -16,7 +25,7 @@ router.get("/", async (req, res) => {
 });
 
 // PUT update a card by ID
-router.put("/:id", async (req, res) => {
+router.put("/:id", conditionalAuth, async (req, res) => {
   try {
     const updatedCard = await Card.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
@@ -30,7 +39,7 @@ router.put("/:id", async (req, res) => {
 
 
 // PUT by slug
-router.put("/slug/:slug", async (req, res) => {
+router.put("/slug/:slug", conditionalAuth, async (req, res) => {
   try {
     const updatedCard = await Card.findOneAndUpdate(
       { slug: req.params.slug },
