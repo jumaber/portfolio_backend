@@ -1,18 +1,18 @@
+import 'dotenv/config';
+
 import express from "express";
 import mongoose from "mongoose";
-import dotenv from "dotenv";
 import cors from "cors";
+import morgan from "morgan";
+import authRoutes from "./routes/auth.js";
 import projectRoutes from "./routes/projects.js";
 import cardRoutes from "./routes/cards.js";
 import pageRoutes from "./routes/pages.js";
 
-
-
-dotenv.config(); 
-
 const app = express();
 const PORT = process.env.PORT || 5005;
 
+app.use(morgan('dev'));
 app.use(express.json()); // Middleware to parse JSON
 
 app.use(
@@ -28,6 +28,9 @@ app.use(
   })
 );
 
+if (process.env.LOCAL_AUTH === 'true') {
+  app.use("/api/auth", authRoutes);
+}
 app.use("/api/projects", projectRoutes);
 app.use("/api/cards", cardRoutes);
 app.use("/api/pages", pageRoutes);
@@ -35,8 +38,11 @@ app.use("/api/pages", pageRoutes);
 
 // Connect to MongoDB Atlas
 mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => console.log("✅ Connected to MongoDB Atlas"))
+  .connect(`${process.env.MONGO_URI}/${process.env.MONGO_DB}`)
+  .then((x) => {
+    const dbName = x.connections[0].name;
+    console.log(`✅ Connected to MongoDB Atlas: ${process.env.MONGO_URI}/${process.env.MONGO_DB}`)
+  })
   .catch((error) => console.error("❌ MongoDB connection error:", error));
 
 

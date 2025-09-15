@@ -1,7 +1,16 @@
 import express from "express";
 import Project from "../models/Project.js";
+import { isAuthenticated } from "../middleware/jwt.middleware.js";
 
 const router = express.Router();
+
+// Conditional auth middleware - only apply if LOCAL_AUTH is enabled
+const conditionalAuth = (req, res, next) => {
+  if (process.env.LOCAL_AUTH === 'true') {
+    return isAuthenticated(req, res, next);
+  }
+  next();
+};
 
 // GET all projects
 router.get("/", async (req, res) => {
@@ -34,7 +43,7 @@ router.get("/:slug", async (req, res) => {
 });
 
 // UPDATE a project by slug
-router.put("/:slug", async (req, res) => {
+router.put("/:slug", conditionalAuth, async (req, res) => {
   try {
     const updatedProject = await Project.findOneAndUpdate(
       { slug: req.params.slug },
@@ -57,7 +66,7 @@ router.put("/:slug", async (req, res) => {
 });
 
 // PATCH a project by slug
-router.patch("/:slug", async (req, res) => {
+router.patch("/:slug", conditionalAuth, async (req, res) => {
   try {
     const { slug } = req.params;
     const updates = req.body;
@@ -80,7 +89,7 @@ router.patch("/:slug", async (req, res) => {
 });
 
 // PATCH a project by ID
-router.patch("/id/:id", async (req, res) => {
+router.patch("/id/:id", conditionalAuth, async (req, res) => {
   try {
     const updatedProject = await Project.findByIdAndUpdate(
       req.params.id,
@@ -101,7 +110,7 @@ router.patch("/id/:id", async (req, res) => {
 
 
 // POST a new project
-router.post("/", async (req, res) => {
+router.post("/", conditionalAuth, async (req, res) => {
   try {
     // 1. Check if a project with the same slug already exists
     const existing = await Project.findOne({ slug: req.body.slug });
@@ -126,7 +135,7 @@ export default router;
 
 
 // DELETE a project by slug
-router.delete("/:slug", async (req, res) => {
+router.delete("/:slug", conditionalAuth, async (req, res) => {
   try {
     const deletedProject = await Project.findOneAndDelete({ slug: req.params.slug });
 
