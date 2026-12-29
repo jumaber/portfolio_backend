@@ -36,7 +36,11 @@ app.use("/api/pages", pageRoutes);
 
 // Connect to MongoDB Atlas
 mongoose
-  .connect(`${process.env.MONGO_URI}/${process.env.MONGO_DB}`)
+  .connect(
+    process.env.MONGO_URI,
+    // MONGO_DB is optional: without it, the database named in MONGO_URI is used
+    process.env.MONGO_DB ? { dbName: process.env.MONGO_DB } : {}
+  )
   .then((x) => {
     const dbName = x.connections[0].name;
     console.log(`✅ Connected to MongoDB Atlas: ${dbName}`)

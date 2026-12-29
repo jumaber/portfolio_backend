@@ -87,7 +87,7 @@ ALLOW_SIGNUP=false
 
 * `PORT` – port the server listens on (default: 5005)
 * `MONGO_URI` – connection string for MongoDB Atlas or local
-* `MONGO_DB` – database name
+* `MONGO_DB` – database name, only needed if `MONGO_URI` does not already include one
 * `TOKEN_SECRET` – signs login tokens; the server will not start without it
 * `ALLOW_SIGNUP` – set to `true` only while creating your own account, then turn it off
 
