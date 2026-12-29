@@ -28,9 +28,7 @@ app.use(
   })
 );
 
-if (process.env.LOCAL_AUTH === 'true') {
-  app.use("/api/auth", authRoutes);
-}
+app.use("/api/auth", authRoutes);
 app.use("/api/projects", projectRoutes);
 app.use("/api/cards", cardRoutes);
 app.use("/api/pages", pageRoutes);
@@ -41,7 +39,7 @@ mongoose
   .connect(`${process.env.MONGO_URI}/${process.env.MONGO_DB}`)
   .then((x) => {
     const dbName = x.connections[0].name;
-    console.log(`✅ Connected to MongoDB Atlas: ${process.env.MONGO_URI}/${process.env.MONGO_DB}`)
+    console.log(`✅ Connected to MongoDB Atlas: ${dbName}`)
   })
   .catch((error) => console.error("❌ MongoDB connection error:", error));
 

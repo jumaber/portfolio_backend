@@ -4,14 +4,6 @@ import { isAuthenticated } from "../middleware/jwt.middleware.js";
 
 const router = express.Router();
 
-// Conditional auth middleware - only apply if LOCAL_AUTH is enabled
-const conditionalAuth = (req, res, next) => {
-  if (process.env.LOCAL_AUTH === 'true') {
-    return isAuthenticated(req, res, next);
-  }
-  next();
-};
-
 // GET all Pages
 router.get("/", async (req, res) => {
   try {
@@ -43,7 +35,7 @@ router.get("/:slug", async (req, res) => {
 });
 
 // UPDATE a Page by slug
-router.put("/:slug", conditionalAuth, async (req, res) => {
+router.put("/:slug", isAuthenticated, async (req, res) => {
   try {
     const updatedPage= await Page.findOneAndUpdate(
       { slug: req.params.slug },
@@ -66,7 +58,7 @@ router.put("/:slug", conditionalAuth, async (req, res) => {
 
 
 // PATCH a page by slug
-router.patch("/:slug", conditionalAuth, async (req, res) => {
+router.patch("/:slug", isAuthenticated, async (req, res) => {
   try {
     const { slug } = req.params;
 
@@ -93,7 +85,7 @@ router.patch("/:slug", conditionalAuth, async (req, res) => {
 
 
 // POST a new page
-router.post("/", conditionalAuth, async (req, res) => {
+router.post("/", isAuthenticated, async (req, res) => {
   try {
     // 1. Check for existing slug
     const existing = await Page.findOne({ slug: req.body.slug });
@@ -116,7 +108,7 @@ router.post("/", conditionalAuth, async (req, res) => {
 
 
 // DELETE a page by slug
-router.delete("/:slug", conditionalAuth, async (req, res) => {
+router.delete("/:slug", isAuthenticated, async (req, res) => {
   try {
     const deletedPage = await Page.findOneAndDelete({ slug: req.params.slug });
 

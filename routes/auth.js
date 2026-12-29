@@ -12,7 +12,13 @@ const router = express.Router();
 const saltRounds = 10;
 
 // POST /auth/signup  - Creates a new user in the database
+// Closed by default: every account can edit the whole site.
 router.post("/signup", (req, res, next) => {
+  if (process.env.ALLOW_SIGNUP !== "true") {
+    res.status(403).json({ message: "Sign up is disabled." });
+    return;
+  }
+
   const { email, password } = req.body;
 
   // Check if email or password or name are provided as empty strings

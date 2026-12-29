@@ -1,5 +1,11 @@
 import { expressjwt as jwt } from "express-jwt";
 
+if (!process.env.TOKEN_SECRET) {
+  throw new Error(
+    "TOKEN_SECRET is not set. Add it to the environment variables (any long random string)."
+  );
+}
+
 // Instantiate the JWT token validation middleware
 const isAuthenticated = jwt({
   secret: process.env.TOKEN_SECRET,

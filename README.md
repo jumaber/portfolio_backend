@@ -81,11 +81,17 @@ Create a `.env` file in the project root based on `.env.example`:
 PORT=5005
 MONGO_URI=<your MongoDB URI>
 MONGO_DB=<your database name>
-LOCAL_AUTH=true | false # Enable or disable auth process
+TOKEN_SECRET=<a long random string>
+ALLOW_SIGNUP=false
 ```
 
 * `PORT` – port the server listens on (default: 5005)
 * `MONGO_URI` – connection string for MongoDB Atlas or local
+* `MONGO_DB` – database name
+* `TOKEN_SECRET` – signs login tokens; the server will not start without it
+* `ALLOW_SIGNUP` – set to `true` only while creating your own account, then turn it off
+
+Creating, editing and deleting content always requires a login.
 
 ---
 

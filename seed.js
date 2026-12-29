@@ -4,7 +4,7 @@ import rawProjects from "./data/projectsData.js";
 import rawPages from "./data/pagesData.js"
 
 dotenv.config({ path: "./.env" });
-console.log("📦 MONGO_URI loaded:", process.env.MONGO_URI);
+console.log("📦 MONGO_URI loaded:", Boolean(process.env.MONGO_URI));
 
 const uri = process.env.MONGO_URI;
 const dbName = process.env.MONGO_DB;
