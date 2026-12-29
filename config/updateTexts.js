@@ -8,13 +8,24 @@ const NEW = [
   "Setting up a simple in-house research tool to run surveys, recruit participants and analyse the results, with AI that connects the findings to what the company already knows.",
 ];
 
+const OLD_PORTRAIT =
+  "https://res.cloudinary.com/jumaber/image/upload/v1750793404/julia_bywsxy.png";
+const NEW_PORTRAIT =
+  "https://juliamaribernaus.netlify.app/images/julia-portrait-pink.png";
+
 export async function updateTexts() {
   const home = await Page.findOne({ slug: "home" });
-  const job = home?.experience.find((e) => e.experienceCompany === "Jurafuchs");
-  // Already applied (or edited since): leave everything alone
-  if (!job?.highlights.includes(OLD)) return;
+  if (!home) return;
 
-  job.highlights = job.highlights.flatMap((h) => (h === OLD ? NEW : [h]));
-  await home.save();
-  console.log("✅ Texts updated");
+  // Only replace the old values, so later edits are left alone
+  const job = home.experience.find((e) => e.experienceCompany === "Jurafuchs");
+  if (job?.highlights.includes(OLD)) {
+    job.highlights = job.highlights.flatMap((h) => (h === OLD ? NEW : [h]));
+  }
+  if (home.aboutPortrait === OLD_PORTRAIT) home.aboutPortrait = NEW_PORTRAIT;
+
+  if (home.isModified()) {
+    await home.save();
+    console.log("✅ Texts updated");
+  }
 }
