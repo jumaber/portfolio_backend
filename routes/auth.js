@@ -3,6 +3,7 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 
 import User from "../models/User.js";
+import { adminEmail } from "../config/admin.js";
 import { isAuthenticated } from "../middleware/jwt.middleware.js";
 
 const router = express.Router();
@@ -85,8 +86,20 @@ router.post("/login", (req, res, next) => {
     return;
   }
 
+  if (typeof email !== "string" || typeof password !== "string") {
+    res.status(400).json({ message: "Provide email and password." });
+    return;
+  }
+
+  // When ADMIN_EMAIL is set, it is the only account that can log in
+  const loginEmail = email.trim().toLowerCase();
+  if (adminEmail() && loginEmail !== adminEmail()) {
+    res.status(401).json({ message: "Authentication failed." });
+    return;
+  }
+
   // Check the users collection if a user with the same email exists
-  User.findOne({ email })
+  User.findOne({ email: loginEmail })
     .then((foundUser) => {
       if (!foundUser) {
         // If the user is not found, send an error response

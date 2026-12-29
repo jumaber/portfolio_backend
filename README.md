@@ -82,6 +82,8 @@ PORT=5005
 MONGO_URI=<your MongoDB URI>
 MONGO_DB=<your database name>
 TOKEN_SECRET=<a long random string>
+ADMIN_EMAIL=<your email>
+ADMIN_PASSWORD=<your password>
 ALLOW_SIGNUP=false
 ```
 
@@ -89,6 +91,8 @@ ALLOW_SIGNUP=false
 * `MONGO_URI` – connection string for MongoDB Atlas or local
 * `MONGO_DB` – database name, only needed if `MONGO_URI` does not already include one
 * `TOKEN_SECRET` – signs login tokens; the server will not start without it
+* `ADMIN_EMAIL` – the only email that can log in
+* `ADMIN_PASSWORD` – creates the admin account, or resets its password, on startup; remove it once you can log in
 * `ALLOW_SIGNUP` – set to `true` only while creating your own account, then turn it off
 
 Creating, editing and deleting content always requires a login.
