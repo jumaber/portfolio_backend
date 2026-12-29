@@ -14,18 +14,26 @@ const NEW_PORTRAIT =
   "https://juliamaribernaus.netlify.app/images/julia-portrait-pink.png";
 
 export async function updateTexts() {
-  const home = await Page.findOne({ slug: "home" });
+  const home = await Page.findOne({ slug: "home" }).lean();
   if (!home) return;
 
-  // Only replace the old values, so later edits are left alone
-  const job = home.experience.find((e) => e.experienceCompany === "Jurafuchs");
-  if (job?.highlights.includes(OLD)) {
-    job.highlights = job.highlights.flatMap((h) => (h === OLD ? NEW : [h]));
-  }
-  if (home.aboutPortrait === OLD_PORTRAIT) home.aboutPortrait = NEW_PORTRAIT;
-
-  if (home.isModified()) {
-    await home.save();
-    console.log("✅ Texts updated");
-  }
+  // Only replace the old values, so later edits are left alone. Each field is
+  // written on its own: saving the whole page fails if another field is invalid.
+  const highlights = await Page.updateOne(
+    { slug: "home", "experience.highlights": OLD },
+    {
+      $set: {
+        "experience.$.highlights": home.experience
+          .find((e) => e.highlights?.includes(OLD))
+          ?.highlights.flatMap((h) => (h === OLD ? NEW : [h])),
+      },
+    }
+  );
+  const portrait = await Page.updateOne(
+    { slug: "home", aboutPortrait: OLD_PORTRAIT },
+    { $set: { aboutPortrait: NEW_PORTRAIT } }
+  );
+  console.log(
+    `✅ Texts updated: highlights ${highlights.modifiedCount}, portrait ${portrait.modifiedCount}`
+  );
 }
