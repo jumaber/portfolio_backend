@@ -6,6 +6,7 @@ import cors from "cors";
 import morgan from "morgan";
 import authRoutes from "./routes/auth.js";
 import { ensureAdmin } from "./config/admin.js";
+import { updateTexts } from "./config/updateTexts.js";
 import projectRoutes from "./routes/projects.js";
 import cardRoutes from "./routes/cards.js";
 import pageRoutes from "./routes/pages.js";
@@ -47,6 +48,8 @@ mongoose
     console.log(`✅ Connected to MongoDB Atlas: ${dbName}`)
     return ensureAdmin().catch((error) =>
       console.error("❌ Could not set up the admin account:", error.message)
+    ).then(updateTexts).catch((error) =>
+      console.error("❌ Could not update the texts:", error.message)
     );
   })
   .catch((error) => console.error("❌ MongoDB connection error:", error));
